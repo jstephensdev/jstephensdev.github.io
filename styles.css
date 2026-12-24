@@ -1,0 +1,608 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap");
+
+/* ==========================================================================
+   Contents
+   1. Colors
+   2. Base
+   3. Menu
+   4. Intro
+   5. Section layout
+   6. Projects
+   7. How I work
+   8. Skills
+   9. Writing
+   10. Contact and footer
+   11. Animations
+   12. Small screens
+   ========================================================================== */
+
+
+/* 1. Colors
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #fcfbf8;
+  --text: #24302a;
+  --muted: #667069;
+  --line: #e6e4dc;
+  --soft: #e6eee4;
+  --green: #17352a;
+  --accent: #a4481c;
+  --marker: #f6d98b;
+}
+
+
+/* 2. Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* keeps section headings clear of the sticky menu */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1.125rem/1.65 "Source Sans 3", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Evens out line lengths, so a paragraph doesn't end on a single word */
+h1,
+h2,
+h3,
+p,
+li {
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 1rem 0;
+  color: var(--green);
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  letter-spacing: -.02em;
+}
+
+h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin-bottom: .4rem;
+  font-size: 1.6rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Skip link: off screen until a keyboard user tabs to it */
+.skip {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 20;
+  padding: .5rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
+
+/* Shared pieces */
+.wrap {
+  width: min(880px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.big {
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.muted,
+.meta {
+  color: var(--muted);
+}
+
+.meta {
+  font-size: .85rem;
+}
+
+
+/* 3. Menu
+   ========================================================================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1.25rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  scroll-target-group: auto; /* lets the browser track which section is on screen */
+}
+
+/* Link for the section on screen, in browsers that can track it with CSS */
+nav a:target-current {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+
+/* 4. Intro
+   ========================================================================== */
+
+.hero {
+  padding: 2rem 0 7rem;
+  text-align: center;
+}
+
+.photo {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  aspect-ratio: 1;
+  margin: 0 auto 2rem;
+  background: var(--soft);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.kicker {
+  color: var(--accent);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.hero .links {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Name: two overlapping strokes behind the text look like a marker swipe.
+   The uneven corners and slight tilt make them look hand-drawn. */
+.name {
+  position: relative;
+  isolation: isolate; /* keeps the strokes behind the text but above the page */
+  display: block;
+  width: fit-content;
+  margin: 0 auto .75rem;
+  padding: 0 .5rem;
+  color: var(--green);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.name::before,
+.name::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--marker);
+}
+
+.name::before {
+  inset: 22% -.2rem 8% -.35rem;
+  border-radius: 1.2rem .3rem 1.6rem .5rem / .4rem 1rem .5rem 1.1rem;
+  transform: rotate(-1.6deg);
+}
+
+.name::after {
+  inset: 46% .7rem 0 .25rem;
+  border-radius: .3rem 1.4rem .4rem 1rem / .8rem .3rem 1rem .4rem;
+  opacity: .65;
+  transform: rotate(.9deg);
+}
+
+
+/* 5. Section layout: heading on the left, content on the right
+   ========================================================================== */
+
+section.block {
+  padding: 5rem 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 3rem;
+}
+
+.row p + p {
+  margin-top: 1.25rem;
+}
+
+
+/* 6. Projects: details on the left, problems solved on the right
+   ========================================================================== */
+
+.projects {
+  margin-top: 2rem;
+}
+
+.projects > li {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  grid-template-rows: repeat(5, auto) 1fr;
+  column-gap: 2rem;
+  align-content: start;
+  margin-bottom: 4rem;
+}
+
+.projects > li:last-child {
+  margin-bottom: 0;
+}
+
+.projects > li > * {
+  grid-column: 1;
+}
+
+.projects .links {
+  margin-top: .75rem;
+  font-size: 1rem;
+}
+
+.projects .shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+/* Screenshots that link to the live app */
+.projects .shot-link {
+  display: block;
+  margin-top: 1.25rem;
+  border-radius: .5rem;
+}
+
+.projects .shot-link .shot {
+  margin-top: 0;
+}
+
+.projects figcaption {
+  margin-top: .5rem;
+}
+
+.projects .challenges {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  margin-top: .4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.challenges h4 {
+  margin-bottom: .5rem;
+  color: var(--green);
+}
+
+.challenges ul {
+  padding-left: 1.1rem;
+  color: var(--muted);
+  list-style: disc;
+}
+
+.challenges li + li {
+  margin-top: .5rem;
+}
+
+.walkthrough {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+
+/* 7. How I work
+   ========================================================================== */
+
+.practices {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.practices li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.practices h3 {
+  color: var(--green);
+  font-size: 1.25rem;
+}
+
+.practices p {
+  color: var(--muted);
+}
+
+
+/* 8. Skills: label on the left, list on the right
+   ========================================================================== */
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: .25rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills > div:first-child {
+  padding-top: 0;
+}
+
+.skills dt {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.skills dd {
+  text-wrap: balance;
+}
+
+
+/* 9. Writing
+   ========================================================================== */
+
+.writing li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.writing li:first-child {
+  padding-top: 0;
+}
+
+.writing h3 {
+  font-size: 1.25rem;
+}
+
+.writing p {
+  color: var(--muted);
+}
+
+
+/* 10. Contact and footer
+   ========================================================================== */
+
+.contact {
+  padding: 8rem 0;
+  text-align: center;
+}
+
+.contact .big {
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+}
+
+.contact .reach {
+  margin: -1rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.contact .links {
+  justify-content: center;
+}
+
+.contact .also {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+footer {
+  padding: 2rem 0 3rem;
+  text-align: center;
+}
+
+
+/* 11. Animations: only for visitors who haven't asked for less motion
+   ========================================================================== */
+
+@keyframes swipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The marker strokes draw in behind the name, one after the other */
+  .name::before {
+    animation: swipe .6s .3s ease-out backwards;
+  }
+
+  .name::after {
+    animation: swipe .5s .65s ease-out backwards;
+  }
+
+  a {
+    transition: color .2s, text-decoration-thickness .2s;
+  }
+
+  /* Linked screenshots lift on hover and keyboard focus */
+  .shot-link .shot {
+    transition: transform .25s ease-out, box-shadow .25s ease-out;
+  }
+
+  .shot-link:hover .shot,
+  .shot-link:focus-visible .shot {
+    box-shadow: 0 12px 28px rgb(23 53 42 / .16);
+    transform: translateY(-5px);
+  }
+}
+
+/* Content rises into place as it scrolls in.
+   Browsers without scroll animations just show it. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .block h2,
+    .row > div > p,
+    .projects > li > *,
+    .practices li,
+    .skills > div,
+    .writing li,
+    .contact h2,
+    .contact p {
+      animation: rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0px entry min(30vh, 18rem);
+    }
+
+    /* Shorter, so it finishes before the page ends */
+    .contact h2,
+    .contact p {
+      animation-range: entry 0px entry min(20vh, 10rem);
+    }
+  }
+}
+
+
+/* 12. Small screens
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  nav,
+  .hero .links {
+    column-gap: 1.25rem;
+  }
+
+  .projects > li {
+    display: block;
+  }
+
+  .projects .challenges {
+    margin-top: 1.25rem;
+  }
+
+  .skills > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 6.5rem; /* the menu wraps to two lines here */
+  }
+
+  header {
+    padding: .75rem 0;
+  }
+
+  .hero {
+    padding: 1.5rem 0 5rem;
+  }
+
+  section.block {
+    padding: 3.5rem 0;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  h3 {
+    font-size: 1.4rem;
+  }
+}

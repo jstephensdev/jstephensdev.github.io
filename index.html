@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jessica Stephens | Software Developer</title>
+  <meta name="description" content="Software developer with over 5 years building web applications. See my projects, how I work and my writing.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Link previews: these need the site's full address -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jessica Stephens | Software Developer">
+  <meta property="og:description" content="Software developer with over 5 years building web applications. See my projects, how I work and my writing.">
+  <meta property="og:url" content="https://jstephensdev.github.io/">
+  <meta property="og:image" content="https://jstephensdev.github.io/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jessica Stephens, Software Developer. Over 5 years building web applications.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#how-i-work">How I work</a>
+        <a href="#skills">Skills</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="photo"><img src="images/120276138.jpeg" alt="Jessica Stephens"></div>
+        <div>
+          <p class="kicker"><span class="name">Jessica Stephens</span> Over 5 years building web applications</p>
+          <h1>Looking for my next role in <em>software and AI</em> engineering.</h1>
+          <p class="lead">Open to <strong>Software&nbsp;Engineer</strong>, <strong>AI&nbsp;Engineer</strong> and <strong>Software&nbsp;Developer</strong> roles.</p>
+          <ul class="links" role="list">
+            <li><a href="#projects">See my work</a></li>
+            <li><a href="https://github.com/jstephensdev" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/jessica-stephens-784b88166/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="wrap row">
+        <h2>About</h2>
+        <div>
+          <p class="big">I'm a software developer with over 5 years of experience, mostly on web applications, across resident housing, retail technology and telecommunications. My work history, with the technologies I used in each role, is on <a href="https://www.linkedin.com/in/jessica-stephens-784b88166/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+          <p class="muted">These days coding agents write most of the code, and my job is making sure it's good, not only that it works. I know code can pass many tries and still be insecure, inaccessible or painful to change. So I agree on what a feature should do before it's built, keep that written down as it changes, require tests, and review what comes back. Currently, I'm designing Spar Coach, an AI agent that runs on a local model and checks its chess advice against a chess engine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="wrap row">
+        <h2>Projects</h2>
+        <div>
+        <p class="muted">Personal projects where I solve the kinds of problems I meet at work, using technologies I know and ones I'm exploring.</p>
+        <ul class="projects" role="list">
+          <li>
+            <h3>Spar</h3>
+            <p>A web app for playing 15-minute chess games against a bot that adapts to your rating. Pick how hard you want to be pushed, play a timed game, then replay it move by move to see where it was won or lost.</p>
+            <p class="meta">Started 2026&nbsp;&middot; React&nbsp;&middot; TypeScript&nbsp;&middot; Progressive web app&nbsp;&middot; Live, still improving</p>
+            <ul class="links" role="list">
+              <li><a href="https://chess-spar.netlify.app/" target="_blank" rel="noopener">Try it out</a></li>
+              <li><a href="https://dev.to/jstephensdev/spar-a-weekend-challenge-1ipj" target="_blank" rel="noopener">Read how I built it</a></li>
+              <li><a href="https://github.com/jstephensdev/spar" target="_blank" rel="noopener">Check out the code</a></li>
+            </ul>
+            <a class="shot-link" href="https://chess-spar.netlify.app/" target="_blank" rel="noopener"><img class="shot" src="images/spar.png" width="1190" height="680" loading="lazy" alt="Try Spar. Screenshot: A Spar game after the first move, with the robot opponent on the left, the chessboard in the middle, and the clock, moves and a box for typing a move on the right."></a>
+            <div class="challenges">
+              <h4>Problems Solved</h4>
+              <ul>
+                <li>The bot's ratings began as guesses: at 1000, it played like 637. I measured it over thousands of games and remapped the levels. Now 12 of 13 are within about 100 points.</li>
+                <li>The chess engine, Stockfish, could freeze the page while it thinks. I run it in the background with a Web Worker, so the board stays responsive.</li>
+                <li>A whole game works with only a keyboard or a screen reader. Arrow keys move around the board, moves can be typed, and each one is announced.</li>
+                <li>Spar has to work offline, so the app and its chess engine are both saved on the device.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <h3>osm-trails</h3>
+            <p>A Python package that turns an OpenStreetMap hiking route into one continuous line, ready to use in any map tool that reads GeoJSON. It builds the trail line in my Trail Completion Tracker.</p>
+            <p class="meta">Started 2026&nbsp;&middot; Python&nbsp;&middot; No dependencies&nbsp;&middot; Command line and library&nbsp;&middot; MIT license</p>
+            <ul class="links" role="list">
+              <li><a href="https://github.com/jstephensdev/osm-trails" target="_blank" rel="noopener">Check out the code</a></li>
+            </ul>
+            <div class="challenges">
+              <h4>Problems Solved</h4>
+              <ul>
+                <li>A long trail is mapped as separate pieces that can be out of order, reversed or missing. I treat them as a network and find the route between its two farthest ends.</li>
+                <li>Map data has mistakes. Gaps, branches and left-out pieces are reported, not hidden, so developers can decide what to do.</li>
+                <li>Trails get rerouted. Saved places are found again on the new line, or not matched at all if nothing is within 25 meters.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <h3>Ad Free Typing</h3>
+            <p>A typing practice app inspired by keybr.com, with an on-screen keyboard, six text modes, and stats for speed, accuracy and error rate saved between sessions.</p>
+            <p class="meta">Started 2023&nbsp;&middot; React&nbsp;&middot; TypeScript&nbsp;&middot; Redux Toolkit&nbsp;&middot; Docker&nbsp;&middot; Live</p>
+            <ul class="links" role="list">
+              <li><a href="https://adfreetyping.netlify.app/" target="_blank" rel="noopener">Try it out</a></li>
+              <li><a href="https://github.com/jstephensdev/ad-free-typing" target="_blank" rel="noopener">Check out the code</a></li>
+            </ul>
+            <a class="shot-link" href="https://adfreetyping.netlify.app/" target="_blank" rel="noopener"><img class="shot" src="images/ad-free-typing.png" width="976" height="760" loading="lazy" alt="Try Ad Free Typing. Screenshot: Ad Free Typing before a round starts, with speed, accuracy and error stats above the words to type, and an on-screen keyboard below."></a>
+            <div class="challenges">
+              <h4>Problems Solved</h4>
+              <ul>
+                <li>Phones only open their keyboard for a text field. I placed an invisible one over the text, so tapping it starts typing.</li>
+                <li>Each keypress triggered several state updates. Now it's one Redux action, and stats like WPM and accuracy are calculated from the result.</li>
+                <li>Round times were wrong in some time zones. I replaced the clock-time formatting with plain math and added tests.</li>
+                <li>The app had 81 packages with security alerts. Updating them and moving from Create React App to Vite brought that to zero.</li>
+                <li>One package bundled every icon it had. Keeping only the four in use cut the app's JavaScript by more than half.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <h3>Trail Completion Tracker</h3>
+            <p>A personal tracker for my progress completing the Superior Hiking Trail (SHT). It shows progress toward the trail's three challenges, and lets you revisit the trail through maps, photos and a 3D terrain flyover.</p>
+            <p class="meta">Started 2026&nbsp;&middot; React&nbsp;&middot; TypeScript&nbsp;&middot; MapLibre&nbsp;&middot; Python&nbsp;&middot; FastAPI&nbsp;&middot; PostgreSQL&nbsp;&middot; Docker&nbsp;&middot; <a href="https://arxiv.org/abs/2602.00180" target="_blank" rel="noopener">Spec-anchored development</a>&nbsp;&middot; Private code</p>
+            <p class="meta">Unofficial personal project, not affiliated with or endorsed by the Superior Hiking Trail Association.</p>
+            <p class="meta status">Project in progress. Demo and write-up planned.</p>
+            <figure>
+              <img class="shot" src="images/trail-completion-tracker.jpg" width="1077" height="757" loading="lazy" alt="The tracker's flyover, with a menu for Dashboard, Map, Hikes, Photos, Flyover and Manage trail. It shows the trail as a green line over 3D terrain, with two hike photos near the Southern Terminus and playback controls below.">
+              <figcaption class="meta">Map: OpenFreeMap &copy; OpenMapTiles, data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Terrain: &copy; <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a>.</figcaption>
+            </figure>
+            <div class="challenges">
+              <h4>Problems Solved</h4>
+              <ul>
+                <li>A list of hikes doesn't show what the trail was like. Maps, photos and a 3D flyover let you see it again.</li>
+                <li>osm-trails builds the trail line, but a line alone can't show progress. In the tracker, I review its gaps and branches on a map, then split it into sections.</li>
+                <li>Hikes often overlap. I merge the stretches they cover, so repeated trail counts once toward completion.</li>
+                <li>The trail line can change after a hike is saved. A hike moves only if its whole stretch matches the new line. The rest are kept and listed.</li>
+                <li>In the 3D flyover, hills could hide the trail. The camera tilts to see over them, then eases back.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <h3>Spar Coach</h3>
+            <p>An AI agent that will review a finished Spar game and explain the two or three moments that mattered most. It's designed to run entirely on the player's computer, using a local AI model, so games never leave it.</p>
+            <p class="meta">Planned with TypeScript&nbsp;&middot; Rust&nbsp;&middot; Stockfish&nbsp;&middot; Gemma, run locally in LM Studio</p>
+            <p class="meta status">In design. Prototype coming next.</p>
+            <div class="challenges">
+              <h4>Problems to Solve</h4>
+              <ul>
+                <li>AI models can sound sure and be wrong about chess. Every move and score will be checked against a saved Stockfish result.</li>
+                <li>A small local model loses track in long conversations. Code will find the five biggest mistakes first, so it starts from a short list.</li>
+                <li>Small models often make bad tool calls. Each one will be checked, and errors returned so the agent can try again within set limits.</li>
+                <li>An agent may not be worth the extra complexity. It will be scored against a plain list of mistakes and a single model call.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <p class="walkthrough">I'm happy to walk through the code or design for any of these projects in an interview. <a href="https://www.linkedin.com/in/jessica-stephens-784b88166/" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-i-work">
+      <div class="wrap row">
+        <h2>How I work</h2>
+        <div>
+          <p class="big">I write the plan down first, keep the solution as simple as the problem allows, and build in small steps.</p>
+          <ul class="practices" role="list">
+            <li>
+              <h3>Plan before building</h3>
+              <p>I start projects with a written plan: the goal, the constraints, the features and a build order. It is the spec I build against. I commit in small pieces with clear messages, and keep the README and plan current so they explain the why for the next reader.</p>
+            </li>
+            <li>
+              <h3>Test first</h3>
+              <p>Testing is very important to me, and TDD has proven to be an effective tool. The advantage is twofold: the application's behavior is asserted, so I have confidence it works as it says it does, and agents have a way to check their own work.</p>
+            </li>
+            <li>
+              <h3>Keep it simple on purpose</h3>
+              <p>I compare a few directions, such as mockups, before settling on one, and pick the simplest tools that do the job. This site is plain HTML and CSS with no build step, because it doesn't need more.</p>
+            </li>
+            <li>
+              <h3>Accessible and secure by default</h3>
+              <p>Keyboard navigation, contrast, alt text, visible focus states and reduced-motion support are on my checklist from the start. So is security: I keep the attack surface small when I can, and limit what agents are allowed to touch. When I find something missing, I address it.</p>
+            </li>
+            <li>
+              <h3>AI as a collaborator I direct</h3>
+              <p>I use agents to draft and build quickly, then review that the result meets the expected behavior. I write clear prompts and give agents only the context they need, which keeps them focused and saves tokens. I'm also comfortable writing code without them. I own what ships.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="wrap row">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Languages</dt>
+            <dd>JavaScript&nbsp;&middot; TypeScript&nbsp;&middot; PHP&nbsp;&middot; Python&nbsp;&middot; SQL</dd>
+          </div>
+          <div>
+            <dt>Frameworks &amp; libraries</dt>
+            <dd>React&nbsp;&middot; Redux&nbsp;Toolkit&nbsp;&middot; Next.js&nbsp;&middot; Laravel&nbsp;&middot; Vue.js</dd>
+          </div>
+          <div>
+            <dt>Technologies</dt>
+            <dd>Node.js&nbsp;&middot; MySQL&nbsp;&middot; PostgreSQL&nbsp;&middot; REST&nbsp;APIs&nbsp;&middot; GraphQL&nbsp;&middot; Vite&nbsp;&middot; Docker&nbsp;&middot; Git</dd>
+          </div>
+          <div>
+            <dt>Testing</dt>
+            <dd>Vitest&nbsp;&middot; pytest&nbsp;&middot; PHPUnit&nbsp;&middot; Playwright&nbsp;&middot; axe-core</dd>
+          </div>
+          <div>
+            <dt>AI-assisted development</dt>
+            <dd>OpenAI&nbsp;ChatGPT&nbsp;&middot; Codex&nbsp;&middot; Anthropic&nbsp;Claude&nbsp;&middot; Claude&nbsp;Code</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="writing">
+      <div class="wrap row">
+        <h2>Writing</h2>
+        <ul class="writing" role="list">
+          <li>
+            <h3><a href="https://dev.to/jstephensdev/spar-a-weekend-challenge-1ipj" target="_blank" rel="noopener">Spar: A Weekend Challenge</a></h3>
+            <p>How I planned, built and launched an adaptive chess app in one weekend with AI agents, and what I'd do differently.</p>
+          </li>
+          <li>
+            <h3><a href="https://dev.to/jstephensdev/calibrating-spars-bot-1mi9" target="_blank" rel="noopener">Calibrating Spar's Bot</a></h3>
+            <p>The bot's ratings were off by up to about 630 points. How I measured them over thousands of games and fixed them.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Say hello</h2>
+        <p class="big">I'm looking for Software Engineer, AI Engineer and Software Developer positions.</p>
+        <p class="reach">The best way to reach me is a message on LinkedIn.</p>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/jessica-stephens-784b88166/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        </p>
+        <p class="also">You can also see my work on <a href="https://github.com/jstephensdev" target="_blank" rel="noopener">GitHub</a> and <a href="https://dev.to/jstephensdev" target="_blank" rel="noopener">dev.to</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="meta">&copy; 2026 Jessica Stephens</footer>
+</body>
+</html>
