@@ -171,7 +171,19 @@ header a {
   text-decoration: none;
 }
 
+.menu-button {
+  display: none; /* shown on small screens */
+}
+
 nav {
+  /* The nav is a popover for small screens. These undo the browser's popover styles. */
+  position: static;
+  width: auto;
+  overflow: visible;
+  background: none;
+  border: 0;
+  color: inherit;
+
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -579,12 +591,45 @@ footer {
 }
 
 @media (max-width: 700px) {
-  html {
-    scroll-padding-top: 6.5rem; /* the menu wraps to two lines here */
+  header {
+    height: 3.5rem;
+    padding: .375rem 0;
   }
 
-  header {
-    padding: .75rem 0;
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 -.625rem 0 auto; /* lines the icon up with the page edge */
+    background: none;
+    border: 0;
+    color: var(--green);
+    cursor: pointer;
+  }
+
+  nav {
+    position: fixed;
+    inset: 3.5rem 0 auto;
+    max-height: calc(100dvh - 3.5rem);
+    padding: .5rem 0;
+    overflow: auto;
+    flex-flow: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav:not(:popover-open) {
+    display: none;
+  }
+
+  nav a {
+    padding: .625rem 1.5rem;
+  }
+
+  nav a:focus-visible {
+    outline-offset: -3px; /* keeps the focus ring inside the panel */
   }
 
   .hero {
