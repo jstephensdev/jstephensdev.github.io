@@ -62,7 +62,7 @@
         <h2>About</h2>
         <div>
           <p class="big">I'm a software developer with over 5 years of experience, mostly on web applications, across resident housing, retail technology and telecommunications. My work history, with the technologies I used in each role, is on <a href="https://www.linkedin.com/in/jessica-stephens-784b88166/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-          <p class="muted">These days coding agents write most of the code, and my job is making sure it's good, not only that it works. I know code can pass many tries and still be insecure, inaccessible or painful to change. So I agree on what a feature should do before it's built, keep that written down as it changes, require tests, and review what comes back. Currently, I'm improving Spar Coach, an AI agent that runs on a local model and checks its chess advice against a chess engine.</p>
+          <p class="muted">These days coding agents write most of the code, and my job is making sure it's good, not only that it works. I know code can pass many tries and still be insecure, inaccessible or painful to change. So I agree on what a feature should do before it's built, keep that written down as it changes, require tests, and review what comes back. Currently, I'm improving Spar Coach, an AI agent that runs on a local model and checks the moves it recommends against a chess engine.</p>
         </div>
       </div>
     </section>
@@ -104,11 +104,11 @@
             <div class="challenges">
               <h4>Problems Solved</h4>
               <ul>
-                <li>AI models can sound sure and be wrong about chess. Suggested moves are checked against Stockfish's results, and scores always come from Stockfish.</li>
-                <li>Tests can't show whether a model's advice is good. Evals run it on made-up games and score its answers, tool calls and speed. The first run showed a model can't be trusted to judge itself: it passed all 10 explanations, but checking them against Stockfish found 6 false.</li>
-                <li>A small local model loses track in long conversations. Code finds the five biggest mistakes first, so it starts from a short list.</li>
-                <li>Analyzing a whole game takes time. Four copies of Stockfish share the work, taking about 3 seconds in tests on 40-move games.</li>
-                <li>A model can fail or run out of time. You still get the mistakes Stockfish found, with a better move for each.</li>
+                <li>A model can't be trusted to judge itself. On the first eval run, it passed all 10 of its explanations, but checking them against Stockfish found 6 false. My evals run it on made-up games and score its answers, tool calls and speed.</li>
+                <li>AI models can sound sure and be wrong about chess. I check each recommended move against Stockfish's results, and the scores shown beside it come from Stockfish.</li>
+                <li>A local model can be slow. My code finds the five biggest mistakes first, so the model can spend its time explaining them.</li>
+                <li>A model can fail or run out of time. When it does, you still get the mistakes Stockfish found, with a better move for each.</li>
+                <li>Analyzing a whole game takes time. I split the work across four copies of Stockfish, which took about 3 seconds in tests on 40-move games.</li>
               </ul>
             </div>
           </li>
